@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+processed/
+uploads/
+debug_error.log
+.vscode/
+.idea/
+*.bat
+!run_app.bat

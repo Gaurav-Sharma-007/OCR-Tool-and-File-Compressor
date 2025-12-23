@@ -1,0 +1,331 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --primary: #bb86fc;
+    --text: #ffffff;
+    --text-secondary: #b0b0b0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.upload-zone {
+    border: 2px dashed var(--text-secondary);
+    padding: 3rem;
+    margin-top: 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-zone:hover {
+    border-color: var(--primary);
+    background: rgba(187, 134, 252, 0.05);
+}
+
+.upload-btn {
+    background: var(--primary);
+    color: #000;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+#file-input {
+    display: none;
+}
+
+.highlight {
+    border-color: var(--primary) !important;
+    background: rgba(187, 134, 252, 0.1) !important;
+}
+
+/* Editor Styles */
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+.toolbar {
+    background: var(--card-bg);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.compression-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text);
+}
+
+.compression-controls input[type=range] {
+    accent-color: var(--primary);
+    width: 200px;
+}
+
+.toolbar button {
+    background: var(--card-bg);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.toolbar button:hover {
+    background: var(--primary);
+    color: #000;
+}
+
+.icon-btn {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+    font-size: 1.5rem;
+    padding: 0 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    line-height: 1;
+}
+
+.icon-btn:hover {
+    color: #ff5555 !important;
+    /* Red on hover for discard action */
+    background: rgba(255, 85, 85, 0.1) !important;
+    transform: scale(1.1);
+}
+
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    gap: 2rem;
+    /* Gap between images in compare mode */
+}
+
+.canvas-wrapper.compare-active .image-container {
+    width: 48%;
+    flex: 0 0 48%;
+    /* Force 48% width */
+    max-width: 48%;
+}
+
+.image-container {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    background: #111;
+    /* Ensure image fits */
+    max-width: 100%;
+}
+
+#doc-image,
+#doc-image-original {
+    width: 100%;
+    /* Fill container */
+    height: auto;
+    display: block;
+}
+
+.img-label {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+
+#doc-image {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+/* Overlay Elements for OCR Boxes */
+/* Overlay Elements for OCR Boxes */
+.ocr-box {
+    position: absolute;
+    border: 1px solid var(--primary);
+    background: rgba(0, 0, 0, 0.3);
+    /* Darker overlay */
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 0 5px var(--primary), inset 0 0 5px rgba(187, 134, 252, 0.2);
+    /* Glow */
+    border-radius: 2px;
+}
+
+.ocr-box:hover {
+    background: rgba(187, 134, 252, 0.1);
+    box-shadow: 0 0 10px var(--primary), inset 0 0 10px rgba(187, 134, 252, 0.3);
+    z-index: 20;
+    /* Bring to front on hover */
+}
+
+/* Editable Input */
+.ocr-input {
+    position: absolute;
+    background: white;
+    color: black;
+    border: 1px solid var(--primary);
+    font-family: inherit;
+    padding: 2px;
+    z-index: 10;
+}
+
+.secondary-btn {
+    background: transparent !important;
+    border-color: var(--text-secondary) !important;
+    color: var(--text-secondary) !important;
+}
+
+.secondary-btn.active {
+    background: var(--primary) !important;
+    color: #000 !important;
+    border-color: var(--primary) !important;
+}
+
+.draw-mode #overlay-layer {
+    cursor: crosshair;
+}
+
+.separator {
+    width: 1px;
+    height: 24px;
+    background: var(--text-secondary);
+    margin: 0 1rem;
+    opacity: 0.3;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 1000px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.close-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.preview-container img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--text-secondary);
+}
+
+/* Magic Edit Styles */
+.magic-input {
+    border-color: #bb86fc !important;
+    box-shadow: 0 0 10px rgba(187, 134, 252, 0.4);
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 14px;
+    resize: none;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.magic-loading {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 2px solid var(--primary) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulse-border 1.5s infinite;
+}
+
+.magic-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--primary);
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse-border {
+    0% {
+        box-shadow: 0 0 5px var(--primary);
+    }
+
+    50% {
+        box-shadow: 0 0 15px var(--primary);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--primary);
+    }
+}

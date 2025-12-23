@@ -1,0 +1,7 @@
+flask
+google-generativeai
+pillow
+pymupdf
+opencv-python-headless
+python-dotenv
+numpy
